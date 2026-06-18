@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="Quizex.Views.LoginPage"
+			 Title="Login"
+			 Shell.NavBarIsVisible="False">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="30,60" Spacing="16" VerticalOptions="Center">
+
+			<Label
+				Text="Quizex"
+				FontSize="36"
+				FontAttributes="Bold"
+				HorizontalOptions="Center" />
+
+			<Label
+				Text="Log in to play and create quizzes"
+				FontSize="14"
+				TextColor="Gray"
+				HorizontalOptions="Center" />
+
+			<!-- pole do wpisania nazwy użytkownika -->
+			<Entry
+				x:Name="UsernameEntry"
+				Placeholder="Username" />
+
+			<!-- pole do wpisania hasła -->
+			<Entry
+				x:Name="PasswordEntry"
+				Placeholder="Password"
+				IsPassword="True" />
+
+			<!-- komunikat o błędzie logowania -->
+			<Label
+				x:Name="ErrorLabel"
+				TextColor="{StaticResource Error}"
+				IsVisible="False"
+				HorizontalOptions="Center" />
+
+			<!-- przycisk logowania -->
+			<Button
+				x:Name="LoginButton"
+				Text="Log in"
+				Clicked="OnLoginClicked" />
+
+			<!-- przejście do ekranu rejestracji -->
+			<Button
+				x:Name="GoToRegisterButton"
+				Text="Create new account"
+				BackgroundColor="Transparent"
+				TextColor="{StaticResource Primary}"
+				Clicked="OnGoToRegisterClicked" />
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

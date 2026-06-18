@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	   xmlns:views="clr-namespace:Quizex.Views"
+	   xmlns:local="clr-namespace:Quizex"
+	   x:Class="Quizex.AppShell"
+	   Shell.FlyoutBehavior="Disabled"
+	   Title="Quizex">
+
+	<!-- ekran logowania jako punkt startowy aplikacji -->
+	<ShellContent
+		Title="Login"
+		ContentTemplate="{DataTemplate views:LoginPage}"
+		Route="LoginPage" />
+
+	<!-- ekran główny, na który trafia użytkownik po zalogowaniu -->
+	<ShellContent
+		Title="Home"
+		ContentTemplate="{DataTemplate local:MainPage}"
+		Route="MainPage" />
+
+</Shell>

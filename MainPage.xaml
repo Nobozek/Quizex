@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="Quizex.MainPage"
+			 Title="Quizex"
+			 Shell.NavBarIsVisible="True">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="30,40" Spacing="20">
+
+			<Label
+				Text="Welcome to Quizex"
+				FontSize="28"
+				FontAttributes="Bold"
+				HorizontalOptions="Center" />
+
+			<Label
+				x:Name="WelcomeLabel"
+				Text="Hello!"
+				FontSize="16"
+				HorizontalOptions="Center" />
+
+			<!-- przejście do listy quizów -->
+			<Button
+				x:Name="BrowseQuizzesButton"
+				Text="Browse quizzes"
+				Clicked="OnBrowseQuizzesClicked" />
+
+			<!-- przejście do formularza dodawania nowego quizu -->
+			<Button
+				x:Name="AddQuizButton"
+				Text="Add a new quiz"
+				Clicked="OnAddQuizClicked" />
+
+			<!-- przejście do globalnego rankingu -->
+			<Button
+				x:Name="RankingButton"
+				Text="Show ranking"
+				Clicked="OnRankingClicked" />
+
+			<!-- wylogowywanie się z aplikacji -->
+			<Button
+				x:Name="LogoutButton"
+				Text="Logout"
+				BackgroundColor="IndianRed"
+				TextColor="White"
+				Clicked="OnLogoutClicked" />
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

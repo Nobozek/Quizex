@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns="http://tizen.org/ns/packages" package="com.companyname.quizex" version="1.0.0" api-version="9" install-location="auto">
+	<profile name="common" />
+	<ui-application appid="com.companyname.quizex" exec="Quizex.dll" multiple="false" type="dotnet" taskmanage="true" nodisplay="false" launch_mode="single">
+		<label>Quizex</label>
+		<icon>quizex.png</icon>
+		<metadata key="http://tizen.org/metadata/prefer_dotnet_aot" value="true" />
+	</ui-application>
+	<privileges>
+		<privilege>http://tizen.org/privilege/internet</privilege>
+	</privileges>
+</manifest>

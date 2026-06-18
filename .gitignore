@@ -1,0 +1,11 @@
+## standardowe pliki ignorowane w projektach .NET / MAUI
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## pliki lokalnej bazy danych SQLite, generowane podczas działania aplikacji
+*.db3

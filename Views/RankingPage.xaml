@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 xmlns:views="clr-namespace:Quizex.Views"
+			 x:Class="Quizex.Views.RankingPage"
+			 Title="Ranking">
+
+	<Grid Padding="20" RowDefinitions="Auto,*">
+
+		<Label
+			Grid.Row="0"
+			Text="Top players"
+			FontSize="22"
+			FontAttributes="Bold"
+			Margin="0,0,0,10" />
+
+		<!-- lista graczy posortowana po sumie punktów rankingowych -->
+		<RefreshView x:Name="RankingRefreshView" Grid.Row="1" Refreshing="OnRefreshing">
+			<CollectionView x:Name="RankingCollectionView" SelectionMode="None">
+				<CollectionView.EmptyView>
+					<Label Text="No results yet. Play a quiz to see your score here!" HorizontalOptions="Center" Margin="0,40" />
+				</CollectionView.EmptyView>
+
+				<CollectionView.ItemTemplate>
+					<DataTemplate x:DataType="views:RankingRow">
+						<Frame Margin="0,4" Padding="0">
+							<VerticalStackLayout>
+
+								<!-- nagłówek pozycji, kliknięcie rozwija albo zwija listę quizów -->
+								<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Padding="14">
+									<Grid.GestureRecognizers>
+										<TapGestureRecognizer Tapped="OnPlayerRowTapped" CommandParameter="{Binding}" />
+									</Grid.GestureRecognizers>
+
+									<Label Grid.Column="0" Text="{Binding Place}" FontAttributes="Bold" VerticalOptions="Center" WidthRequest="30" />
+
+									<VerticalStackLayout Grid.Column="1">
+										<Label Text="{Binding Username}" FontAttributes="Bold" />
+										<Label Text="Tap to see played quizzes" FontSize="11" TextColor="Gray" />
+									</VerticalStackLayout>
+
+									<Label
+										Grid.Column="2"
+										Text="{Binding TotalPoints, StringFormat='{0} pts'}"
+										FontAttributes="Bold"
+										VerticalOptions="Center" />
+								</Grid>
+
+								<!-- rozwijana lista rozegranych quizów danego gracza -->
+								<CollectionView
+									ItemsSource="{Binding PlayedQuizzes}"
+									IsVisible="{Binding IsExpanded}"
+									BackgroundColor="Transparent"
+									Margin="14,0,14,10">
+									<CollectionView.ItemTemplate>
+										<DataTemplate x:DataType="views:PlayedQuizRow">
+											<Grid ColumnDefinitions="*,Auto,Auto" Padding="0,6" ColumnSpacing="8">
+												<Label Grid.Column="0" Text="{Binding QuizTitle}" FontSize="13" />
+												<Label Grid.Column="1" Text="{Binding ScoreDisplay}" FontSize="13" TextColor="Gray" />
+												<Label Grid.Column="2" Text="{Binding RankingPoints, StringFormat='{0} pts'}" FontSize="13" TextColor="Gray" />
+											</Grid>
+										</DataTemplate>
+									</CollectionView.ItemTemplate>
+								</CollectionView>
+
+							</VerticalStackLayout>
+						</Frame>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+		</RefreshView>
+
+	</Grid>
+
+</ContentPage>

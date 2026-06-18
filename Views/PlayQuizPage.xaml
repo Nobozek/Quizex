@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="Quizex.Views.PlayQuizPage"
+			 Title="Quiz">
+
+	<VerticalStackLayout Padding="20" Spacing="16">
+
+		<!-- nazwa quizu oraz numer aktualnego pytania -->
+		<Label x:Name="QuizTitleLabel" FontSize="20" FontAttributes="Bold" />
+		<Label x:Name="ProgressLabel" FontSize="14" TextColor="Gray" />
+
+		<Frame>
+			<Label x:Name="QuestionLabel" FontSize="18" />
+		</Frame>
+
+		<!-- cztery przyciski z możliwymi odpowiedziami -->
+		<Button x:Name="OptionAButton" Clicked="OnOptionClicked" />
+		<Button x:Name="OptionBButton" Clicked="OnOptionClicked" />
+		<Button x:Name="OptionCButton" Clicked="OnOptionClicked" />
+		<Button x:Name="OptionDButton" Clicked="OnOptionClicked" />
+
+	</VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="Quizex.Views.RegisterPage"
+			 Title="Register"
+			 Shell.NavBarIsVisible="False">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="30,60" Spacing="16" VerticalOptions="Center">
+
+			<Label
+				Text="Create account"
+				FontSize="30"
+				FontAttributes="Bold"
+				HorizontalOptions="Center" />
+
+			<!-- pole do wpisania nowej nazwy użytkownika -->
+			<Entry
+				x:Name="UsernameEntry"
+				Placeholder="Username" />
+
+			<!-- pole do wpisania nowego hasła -->
+			<Entry
+				x:Name="PasswordEntry"
+				Placeholder="Password"
+				IsPassword="True" />
+
+			<!-- pole do potwierdzenia hasła -->
+			<Entry
+				x:Name="ConfirmPasswordEntry"
+				Placeholder="Confirm password"
+				IsPassword="True" />
+
+			<!-- komunikat o błędzie lub powodzeniu rejestracji -->
+			<Label
+				x:Name="StatusLabel"
+				IsVisible="False"
+				HorizontalOptions="Center" />
+
+			<!-- przycisk wysyłający formularz rejestracji -->
+			<Button
+				x:Name="RegisterButton"
+				Text="Register"
+				Clicked="OnRegisterClicked" />
+
+			<!-- powrót do ekranu logowania -->
+			<Button
+				x:Name="BackToLoginButton"
+				Text="Back to login"
+				BackgroundColor="Transparent"
+				TextColor="{StaticResource Primary}"
+				Clicked="OnBackToLoginClicked" />
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>
